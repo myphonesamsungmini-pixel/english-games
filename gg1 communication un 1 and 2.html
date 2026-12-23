@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Let’s talk! Go Getter 1: 1.4 and 2.4</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6d6;--card:#fff;--ink:#2b1f55;--mute:#6b5f91;--line:#e3d9ff;--pri:#7a4dff;--pri-ink:#fff;--ok:#12805a;--okbg:#c9f5dd;--bad:#d1214f;--badbg:#ffdbe5;--chip:#f0eaff;--hi:#ffd23f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1640;--card:#2a2158;--ink:#f6f1ff;--mute:#c0b6ea;--line:#4a3f86;--pri:#a48bff;--pri-ink:#1d1640;--ok:#7be8b0;--okbg:#1d4a38;--bad:#ff9db7;--badbg:#52233a;--chip:#382d6e}}
+:root[data-theme="dark"]{--bg:#1d1640;--card:#2a2158;--ink:#f6f1ff;--mute:#c0b6ea;--line:#4a3f86;--pri:#a48bff;--pri-ink:#1d1640;--ok:#7be8b0;--okbg:#1d4a38;--bad:#ff9db7;--badbg:#52233a;--chip:#382d6e}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 Fredoka,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:14px 14px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:34px;font-weight:600;margin:4px 0;line-height:1.1}
+#sc{background:var(--hi);color:#2b1f55;border-radius:999px;padding:6px 16px;font-weight:600;font-size:22px;white-space:nowrap}
+.pop{animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.4) rotate(-6deg)}}
+.tabs{display:flex;gap:10px;margin:12px 0 16px}
+.tabs button{flex:1;padding:10px;border:3px solid var(--pri);background:var(--card);color:var(--pri);border-radius:20px;font:600 18px Fredoka,sans-serif;cursor:pointer;text-align:left}
+.tabs button small{display:block;font:400 14px Fredoka,sans-serif}
+.tabs button[aria-selected=true]{background:var(--pri);color:var(--pri-ink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.box{background:var(--chip);border:3px dashed var(--pri);border-radius:20px;padding:10px 16px;margin-bottom:18px}
+.box p{margin:2px 0}
+.step{background:var(--card);border:3px solid var(--line);border-radius:26px;padding:16px;margin-bottom:20px}
+.step>h2{font-size:24px;font-weight:600;margin:0}
+.step>p{margin:0 0 6px;color:var(--mute);font-size:16px}
+.ex{border-top:3px dotted var(--line);padding-top:10px;margin-top:12px}
+.ex h3{font-size:17px;font-weight:500;margin:0 0 6px}
+.item{margin:0 0 14px}
+.msg{display:flex;gap:8px;align-items:flex-end;margin:8px 0}
+.msg.r{flex-direction:row-reverse}
+.who{display:flex;flex-direction:column;align-items:center;width:58px;flex:none}
+.who small{font-size:12px;color:var(--mute);line-height:1.1;text-align:center}
+.av{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:30px;border:3px solid var(--ink)}
+.bub{position:relative;background:var(--chip);border:3px solid var(--ink);border-radius:22px;padding:8px 14px;max-width:calc(100% - 76px);min-height:46px}
+.msg:not(.r) .bub{border-bottom-left-radius:4px}
+.msg.r .bub{border-bottom-right-radius:4px;background:var(--card)}
+.bub.ok{background:var(--okbg);border-color:var(--ok)}
+.bub.wait{color:var(--mute);border-style:dashed}
+.opts,.pool{display:flex;flex-wrap:wrap;gap:6px}
+.pool{margin:8px 0 0 66px}
+.opt,.chip{border:3px solid var(--pri);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 14px;font:inherit;cursor:pointer}
+.opt:hover,.chip:hover{background:var(--chip)}
+.chip.used{opacity:.25;pointer-events:none}
+.no{border-color:var(--bad)!important;background:var(--badbg)!important}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:3px solid var(--pri);border-radius:10px;padding:0 6px;margin:2px 0;min-width:6ch}
+input.ok{border-color:var(--ok);background:var(--okbg);font-weight:600}
+.bank{margin:0 0 6px 66px;font-weight:500}
+.bank span{background:var(--hi);color:#2b1f55;border-radius:999px;padding:2px 10px;margin-right:4px;white-space:nowrap}
+.again{border:2px solid var(--pri);background:transparent;color:var(--pri);border-radius:999px;padding:2px 14px;font:inherit;font-size:15px;cursor:pointer;margin-top:4px}
+.go{font:600 20px Fredoka,sans-serif;background:var(--pri);color:var(--pri-ink);border:0;border-radius:999px;padding:10px 24px;cursor:pointer;margin-top:6px}
+.task{margin:8px 0}
+.task label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.task input{margin-top:6px;width:22px;height:22px;accent-color:var(--pri)}
+textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:14px;padding:8px;min-height:84px;margin-top:6px}
+@media (prefers-reduced-motion:reduce){.pop,.shake{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Let’s talk! 💬</h1><div id="sc" aria-live="polite">⭐ 0</div></header>
+<div class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-i="0">1.4 Nice to meet you!<small>Introductions</small></button>
+  <button role="tab" aria-selected="false" data-i="1">2.4 What’s your name?<small>Personal info</small></button>
+</div>
+<div id="out"></div>
+</main>
+
+<script>
+var N=function(s){return s.toLowerCase().replace(/[’‘']/g,'').replace(/[.?!,]+$/,'').replace(/\s+/g,' ').trim()};
+var shuffle=function(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a};
+var P=function(e,n,c){return [e,n,c]};
+var JEN=P('👧','Jen','#ffb3d1'),LUC=P('👦','Lucas','#8fd3ff'),MUM=P('👩','Mum','#ffe08a'),KAT=P('👱‍♀️','Kate','#b8f0b0'),GEO=P('🧒','George','#ffc999'),LIS=P('👩‍🦰','Lisa','#d9b8ff'),TOM=P('👨','Tom','#8fd3ff'),WOO=P('🧑‍🏫','Mr Wood','#9ee8e0'),LIA=P('👧','Lian','#ffb3d1'),BEN=P('👦','Ben','#ffe08a'),ANN=P('👧','Anna','#b8f0b0'),TIM=P('🧒','Tim','#ffc999');
+
+var D=[
+{box:'<p>👋 <b>Mum, this is Lucas.</b> He’s my friend / classmate.</p><p>👋 <b>Lucas, this is my mum.</b></p><p>🙂 Hello, Lucas. <b>Nice to meet you.</b> · Nice to meet you <b>too</b>.</p>',
+ steps:[
+ {n:'🌱 Step 1. Controlled',l:'Tap the right answer.',ex:[
+  {t:'mc',title:'Talk! Choose the reply.',items:[
+   {p:[GEO,KAT],q:'Hello, I’m George.',o:['Very well, thanks.','Nice to meet you, George.','Hold this, please.'],a:1},
+   {p:[JEN,MUM],q:'Mum, this is Sam.',o:['Hello, Sam.','He’s my classmate.','Be careful!'],a:0},
+   {p:[TOM,KAT],q:'Kate, this is my sister, Lisa.',o:['She’s my friend.','Hi, Lisa. Nice to meet you.','I’ve got it.'],a:1}]},
+  {t:'order',title:'Build the dialogue. Tap the lines in order.',items:[{dlg:1,who:[BEN,ANN,TIM],tokens:['Anna, this is my cousin, Tim.','Hello, Tim. Nice to meet you.','Nice to meet you too.']}]}]},
+ {n:'🌿 Step 2. Semi-controlled',l:'Type the missing word. Press Enter.',ex:[
+  {t:'gap',title:'Complete the dialogue.',bank:['this','is','Nice','too'],cast:[JEN,MUM,LUC],items:[
+   {s:0,x:'Mum, [[this]] is Lucas. He [[is]] my classmate.'},{s:1,x:'Hello, Lucas. [[Nice]] to meet you.'},{s:2,x:'Nice to meet you [[too]], Mrs Newman.'}]},
+  {t:'gap',title:'Now without help!',cast:[TOM,KAT,LIS],items:[
+   {s:0,x:'Kate, [[this]] is my [[sister]], Lisa.'},{s:1,x:'[[Hi|Hello]], Lisa. Nice to [[meet]] you.'},{s:2,x:'Nice to meet you [[too]].'}]}]},
+ {n:'🌳 Step 3. Free',l:'Speak with a partner. Be creative!',ex:[
+  {t:'free',cast:[TOM,KAT],title:'Pair work. Act it out, then swap!',tasks:['Introduce a classmate to your teacher.','Introduce your friend to your mum or dad.','Introduce 3 famous people to your partner. Write their names first!'],write:'Write your own dialogue here ✏️'}]}]},
+{box:'<p>❓ <b>What’s your name?</b> · <b>How old are you?</b> · <b>Where are you from?</b></p><p>❓ <b>What’s your favourite</b> music / sport / film?</p><p>❓ <b>Who’s your favourite</b> actor / singer / sports person?</p>',
+ steps:[
+ {n:'🌱 Step 1. Controlled',l:'Tap the right answer.',ex:[
+  {t:'mc',title:'Talk! Choose the answer.',items:[
+   {p:[WOO,LUC],q:'How old are you?',o:['I’m eleven years old.','I’m from Madrid.','Rock, I think.'],a:0},
+   {p:[LIA,LUC],q:'Where are you from?',o:['Football.','I’m from Madrid, Spain.','Lucas Ortiz.'],a:1},
+   {p:[LIA,LUC],q:'Who’s your favourite singer?',o:['Ed Sheeran.','Pop, I think.','I’m twelve.'],a:0},
+   {p:[LIA,LUC],q:'What’s your favourite sport?',o:['That’s A-double-L-E-N.','Football.','I’m from Paris.'],a:1}]},
+  {t:'order',title:'Ask! Tap the words in order.',items:[
+   {who:[LIA],tokens:['How','old','are','you?']},{who:[LIA],tokens:['Where','are','you','from?']},{who:[LIA],tokens:['What’s','your','favourite','music?']}]}]},
+ {n:'🌿 Step 2. Semi-controlled',l:'Type the missing word. Press Enter.',ex:[
+  {t:'gap',title:'Complete the interview.',cast:[LIA,LUC],items:[
+   {s:0,x:'How [[old]] are you?'},{s:1,x:'I’m twelve years old.'},{s:0,x:'Where [[are]] you from?'},{s:1,x:'I’m from Madrid, Spain.'},{s:0,x:'What’s your favourite [[music]]?'},{s:1,x:'Pop, I think.'},{s:0,x:'[[Who’s]] your favourite singer?'},{s:1,x:'Ed Sheeran.'}]},
+  {t:'gap',wide:1,title:'Write the whole question!',cast:[LIA,LUC],items:[
+   {s:0,x:'[[What’s your name]]?'},{s:1,x:'My name’s Fred Allen.'},{s:0,x:'[[How old are you]]?'},{s:1,x:'I’m eleven.'},{s:0,x:'[[Where are you from]]?'},{s:1,x:'I’m from Glasgow, Scotland.'},{s:0,x:'[[What’s your favourite sport]]?'},{s:1,x:'Football.'}]}]},
+ {n:'🌳 Step 3. Free',l:'Ask and answer with a partner. Be creative!',ex:[
+  {t:'rand',cast:[LIA],title:'Question machine. Ask your partner!',qs:['What’s your name?','How old are you?','Where are you from?','What’s your favourite music?','What’s your favourite sport?','What’s your favourite film?','Who’s your favourite actor?','Who’s your favourite singer?','Who’s your favourite sports person?']},
+  {t:'free',cast:[LIA,LUC],title:'Pair work. Choose a game!',tasks:['Interview your partner. Ask 5 questions.','Crazy answers! “What’s your name?” “Queen Coco!”','Be a famous person. Your partner asks and guesses who you are.'],write:'Write your partner’s answers here ✏️'}]}]}
+];
+
+var out=document.getElementById('out'),sc=document.getElementById('sc'),stars=0;
+function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstChild}
+function win(){stars++;sc.textContent='⭐ '+stars;sc.classList.remove('pop');void sc.offsetWidth;sc.classList.add('pop')}
+function shake(n){n.classList.remove('shake');void n.offsetWidth;n.classList.add('shake')}
+function msg(p,right,content){
+  var m=el('<div class="msg'+(right?' r':'')+'"><div class="who"><div class="av"></div><small></small></div><div class="bub"></div></div>');
+  var av=m.querySelector('.av');av.textContent=p[0];av.style.background=p[2];m.querySelector('small').textContent=p[1];
+  var b=m.querySelector('.bub');if(typeof content==='string')b.textContent=content;else if(content)b.appendChild(content);
+  return {row:m,bub:b};
+}
+
+function buildMC(ex){
+  var w=el('<div></div>');
+  ex.items.forEach(function(it){
+    var d=el('<div class="item"></div>'),done=false;
+    d.appendChild(msg(it.p[0],0,it.q).row);
+    var os=el('<div class="opts"></div>'),r=msg(it.p[1],1,os);
+    it.o.forEach(function(o,j){var b=el('<button class="opt"></button>');b.textContent=o;
+      b.onclick=function(){if(done)return;
+        if(j===it.a){done=true;r.bub.textContent=o;r.bub.classList.add('ok');win()}
+        else{b.classList.add('no');shake(b)}};
+      os.appendChild(b)});
+    d.appendChild(r.row);w.appendChild(d)});
+  return w;
+}
+
+function buildOrder(ex){
+  var w=el('<div></div>');
+  ex.items.forEach(function(it){
+    var d=el('<div class="item"></div>'),next=0,toks=it.tokens,slots=[];
+    if(it.dlg){toks.forEach(function(t,k){var m=msg(it.who[k],k%2,'…');m.bub.classList.add('wait');slots.push(m.bub);d.appendChild(m.row)})}
+    else{var m=msg(it.who[0],0,'…');m.bub.classList.add('wait');slots.push(m.bub);d.appendChild(m.row)}
+    var pool=el('<div class="pool"></div>');
+    shuffle(toks).forEach(function(t){var b=el('<button class="chip"></button>');b.textContent=t;
+      b.onclick=function(){
+        if(t!==toks[next]){b.classList.add('no');shake(b);setTimeout(function(){b.classList.remove('no')},500);return}
+        var s=it.dlg?slots[next]:slots[0];
+        s.classList.remove('wait');
+        if(it.dlg)s.textContent=t;else s.textContent=(next?s.textContent+' ':'')+t;
+        s.classList.add('ok');b.classList.add('used');next++;win();
+        if(next===toks.length&&!it.dlg){s.textContent=toks.join(' ')}};
+      pool.appendChild(b)});
+    d.appendChild(pool);w.appendChild(d)});
+  return w;
+}
+
+function buildGap(ex){
+  var w=el('<div></div>');
+  if(ex.bank){var b=el('<div class="bank"></div>');ex.bank.forEach(function(x){var s=document.createElement('span');s.textContent=x;b.appendChild(s)});w.appendChild(b)}
+  ex.items.forEach(function(it){
+    var c=document.createElement('span');
+    it.x.split(/\[\[(.*?)\]\]/).forEach(function(t,i){
+      if(i%2===0){c.appendChild(document.createTextNode(t));return}
+      var ans=t.split('|'),inp=document.createElement('input');inp.type='text';inp.autocomplete='off';inp.spellcheck=false;
+      inp.setAttribute('autocapitalize','off');inp.setAttribute('aria-label','your answer');
+      inp.style.width=(Math.max.apply(null,ans.map(function(a){return a.length}))+3)+'ch';
+      function chk(strict){if(inp.readOnly||!inp.value)return;
+        var ok=ans.some(function(a){return N(a)===N(inp.value)});
+        if(ok){inp.readOnly=true;inp.classList.add('ok');win()}
+        else if(strict){inp.classList.add('no');shake(inp)}}
+      inp.oninput=function(){inp.classList.remove('no');chk(false)};
+      inp.onkeydown=function(e){if(e.key==='Enter')chk(true)};
+      inp.onblur=function(){chk(true)};
+      c.appendChild(inp)});
+    w.appendChild(msg(ex.cast[it.s],it.s%2,c).row)});
+  return w;
+}
+
+function buildRand(ex){
+  var w=el('<div></div>'),m=msg(ex.cast[0],0,'Tap the button!'),last=-1;
+  var b=el('<button class="go">Ask me 🎲</button>');
+  b.onclick=function(){var i;do{i=Math.floor(Math.random()*ex.qs.length)}while(i===last);last=i;m.bub.textContent=ex.qs[i];shake(m.bub)};
+  w.appendChild(m.row);w.appendChild(b);return w;
+}
+
+function buildFree(ex){
+  var w=el('<div></div>');
+  var m=msg(ex.cast[0],0,'Your turn! 🎤');w.appendChild(m.row);
+  if(ex.cast[1])w.appendChild(msg(ex.cast[1],1,'Let’s go! 🚀').row);
+  ex.tasks.forEach(function(t){var l=el('<div class="task"><label><input type="checkbox"><span></span></label></div>');
+    l.querySelector('span').textContent=t;var cb=l.querySelector('input'),got=false;
+    cb.onchange=function(){if(cb.checked&&!got){got=true;win()}};w.appendChild(l)});
+  var ta=document.createElement('textarea');ta.placeholder=ex.write;ta.setAttribute('aria-label',ex.write);w.appendChild(ta);
+  return w;
+}
+
+var B={mc:buildMC,order:buildOrder,gap:buildGap,rand:buildRand,free:buildFree};
+
+function render(i){
+  var d=D[i];out.innerHTML='';
+  out.appendChild(el('<div class="box">'+d.box+'</div>'));
+  d.steps.forEach(function(s){
+    var st=el('<section class="step"><h2></h2><p></p></section>');
+    st.querySelector('h2').textContent=s.n;st.querySelector('p').textContent=s.l;
+    s.ex.forEach(function(ex){
+      var e=el('<div class="ex"><h3></h3></div>');e.firstChild.textContent=ex.title;
+      var n=B[ex.t](ex);e.appendChild(n);
+      if(ex.t==='mc'||ex.t==='order'||ex.t==='gap'){
+        var a=el('<button class="again">🔄 Again</button>');
+        a.onclick=function(){var nn=B[ex.t](ex);e.replaceChild(nn,n);n=nn};
+        e.appendChild(a)}
+      st.appendChild(e)});
+    out.appendChild(st)});
+}
+
+var tabs=document.querySelectorAll('.tabs button');
+tabs.forEach(function(t){t.onclick=function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===t?'true':'false')});render(+t.dataset.i);window.scrollTo(0,0)}});
+render(0);
+</script>
+</body>
+</html>
